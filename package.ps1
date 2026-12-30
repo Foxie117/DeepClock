@@ -5,8 +5,8 @@ Push-Location $PSScriptRoot
 $stage = $null
 try {
     $source = @(
-        'LICENSE','README.md','README.en.md','CHANGELOG.md','build.cmd','package.ps1','.gitattributes',
-        'docs/BUILD.md','docs/CLI.md','docs/LINUX.md','docs/LOGGING.md','docs/settings-ru.png','docs/cpu-ru.png',
+        'LICENSE','README.md','README.ru.md','CHANGELOG.md','build.cmd','package.ps1','.gitattributes',
+        'docs/BUILD.md','docs/CLI.md','docs/LINUX.md','docs/LOGGING.md','docs/settings-en.png','docs/settings-ru.png','docs/cpu-ru.png',
         'vendor/PawnIO/NOTICE.md','vendor/PawnIO/COPYING',
         'vendor/PawnIO/IntelMSR.bin','vendor/PawnIO/IntelMSR.p','vendor/PawnIO/AMDFamily17.bin','vendor/PawnIO/AMDFamily17.p',
         'src/clock.h','src/clock.ico','src/clock.rc','src/clock.manifest','src/version.h',

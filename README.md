@@ -1,76 +1,76 @@
-# DeepClock для DeepCool AK620 DIGITAL PRO
+# DeepClock for DeepCool AK620 DIGITAL PRO
 
-**[Скачать для Windows x64](https://github.com/Foxie117/DeepClock/releases/download/v1.0.0-beta.1/DeepClock-1.0.0-beta.1-win-x64.zip)** · [Релиз v1.0.0-beta.1](https://github.com/Foxie117/DeepClock/releases/tag/v1.0.0-beta.1) · [English](README.en.md)
+**[Download for Windows x64](https://github.com/Foxie117/DeepClock/releases/download/v1.0.0-beta.1/DeepClock-1.0.0-beta.1-win-x64.zip)** · [Release v1.0.0-beta.1](https://github.com/Foxie117/DeepClock/releases/tag/v1.0.0-beta.1) · [Русский](README.ru.md)
 
-DeepClock превращает три нижних поля дисплея кулера в часы. Сверху можно оставить температуру видеокарты или процессора. Время обновляется раз в секунду. **Проверьте модель** перед запуском. Поддерживается **AK620 DIGITAL PRO** с USB ID `3633:0012`. У обычной AK620 DIGITAL другой дисплей и протокол.
+DeepClock turns the three lower readouts on your cooler into a clock that updates every second. The upper display can show GPU or CPU temperature. **Check your model** before starting. DeepClock supports the **AK620 DIGITAL PRO** with USB ID `3633:0012`. The standard AK620 DIGITAL uses a different screen and protocol.
 
-[Командная строка](docs/CLI.md) · [Linux](docs/LINUX.md) · [Сборка](docs/BUILD.md) · [Журнал](docs/LOGGING.md) · [Сообщить о проблеме](https://github.com/Foxie117/DeepClock/issues/new?template=bug_report.yml)
+[Command line](docs/CLI.md#en) · [Linux](docs/LINUX.md#english) · [Build guide](docs/BUILD.md) · [Logs](docs/LOGGING.md#english) · [Report a bug](https://github.com/Foxie117/DeepClock/issues/new?template=bug_report.yml)
 
-| Поле панели | Что читать | Пример для 21:38:47 |
+| Display field | Read as | Example at 21:38:47 |
 |---|---|---|
-| USAGE | Часы | 21 или 9 |
-| POWER | Минуты | 38 |
-| FREQ | Секунды | 4.7 |
+| USAGE | Hours | 21 or 9 |
+| POWER | Minutes | 38 |
+| FREQ | Seconds | 4.7 |
 
-В поле **FREQ** читайте обе цифры подряд. Для 47 секунд программа передаёт 4700 МГц, чтобы получить 4.7 ГГц. Точка, подписи, единицы измерения и начальные нули зависят от прошивки. В 12-часовом формате полдень и полночь обозначаются числом 12. Отметки AM/PM нет.
+Read the two digits in **FREQ** together. For 47 seconds DeepClock sends 4700 MHz so the panel can display 4.7 GHz. The firmware controls the decimal point, labels, units and leading zeros. In 12-hour mode, noon and midnight both show 12. There is no AM/PM indicator.
 
-![Окно настроек DeepClock в Windows с температурой видеокарты](docs/settings-ru.png)
+![DeepClock settings on Windows with example readings of 21:38:47 and 48 °C](docs/settings-en.png)
 
-## Скачать и запустить
+## Download and run
 
-Первая [публичная бета](CHANGELOG.md) содержит готовую версию для Windows. Исходники обеих платформ доступны в репозитории и в архивах **Source code**.
+The [first public beta](CHANGELOG.md) includes a Windows download. Sources for both platforms are available in this repository and the **Source code** archives.
 
-| Система | Загрузка | Что запустить |
+| Platform | Download | Run |
 |---|---|---|
-| Windows 10 с версии 1803 или Windows 11, x64 | [Портативный ZIP](https://github.com/Foxie117/DeepClock/releases/download/v1.0.0-beta.1/DeepClock-1.0.0-beta.1-win-x64.zip) · [SHA-256](https://github.com/Foxie117/DeepClock/releases/download/v1.0.0-beta.1/SHA256SUMS.txt) | `DeepClock.exe` для окна и трея, `DeepClockCLI.exe` для консоли |
-| Linux x86_64, экспериментальная поддержка | [Сборка из исходников](docs/LINUX.md) | `./deepclock` для окна, `./deepclock --headless` для консоли |
+| Windows 10 version 1803 or later and Windows 11, x64 | [Portable ZIP](https://github.com/Foxie117/DeepClock/releases/download/v1.0.0-beta.1/DeepClock-1.0.0-beta.1-win-x64.zip) · [SHA-256](https://github.com/Foxie117/DeepClock/releases/download/v1.0.0-beta.1/SHA256SUMS.txt) | `DeepClock.exe` for the desktop and tray, `DeepClockCLI.exe` for the console |
+| Linux x86_64, experimental | [Build from source](docs/LINUX.md#english) | `./deepclock` for the desktop, `./deepclock --headless` for the console |
 
-Перед запуском закройте DeepCreative, DeepCool Hub и другие приложения, которые обновляют тот же дисплей. DeepClock не меняет скорость вентиляторов и не управляет боковыми полосами ARGB. Для [боковой подсветки](https://global.deepcool.com/products/Cooling/cpuaircoolers/AK620-Digital-Pro-Cooler-With-Multi-line-Display-1700-AM5/2024/18681.shtml) можно продолжать использовать программу материнской платы.
+Close DeepCreative, DeepCool Hub and other apps that update the same display. DeepClock leaves fan speeds and side lighting alone. You can keep using your motherboard software for the [separate ARGB strips](https://global.deepcool.com/products/Cooling/cpuaircoolers/AK620-Digital-Pro-Cooler-With-Multi-line-Display-1700-AM5/2024/18681.shtml).
 
 ### Windows
 
-1. Распакуйте портативную версию в постоянную папку и запустите **DeepClock.exe**. Установщик, .NET, Core Temp и AIDA64 для часов не нужны. Исполняемые файлы без цифровой подписи.
-2. Выберите **24 часа** или **12 часов** и источник температуры. Параметры сохраняются сразу. Для автозапуска включите **Запускать вместе с Windows**.
-3. Закройте окно, чтобы оставить часы в трее. Левый щелчок по значку открывает настройки, правый — меню с выбором языка, переподключением и командой **Выход**.
+1. Extract the portable archive to a permanent folder and run **DeepClock.exe**. The clock needs no installer, .NET runtime, Core Temp or AIDA64. The executables are unsigned.
+2. Select **24-hour** or **12-hour** time and a temperature source. Changes are saved immediately. Enable **Start with Windows** to launch the clock at sign-in.
+3. Close the window to keep the clock running in the tray. Left-click the icon for settings. Right-click for language selection, reconnect and **Exit**.
 
 ### Linux
 
-В корне исходников выполните `make -C linux`, затем `./build/linux/deepclock --check --json` для проверки доступа без записи на дисплей. Для окна требуется GTK 3, для трея можно установить Ayatana AppIndicator. Работа без окна через `--headless` не требует GTK. В [руководстве Linux](docs/LINUX.md) описаны правило `70-deepclock.rules`, запуск при входе и выбор датчиков.
+Run `make -C linux` from the source directory, then `./build/linux/deepclock --check --json` to check access without updating the display. The window requires GTK 3. Ayatana AppIndicator is optional for the tray. The `--headless` mode works without GTK. See the [Linux guide](docs/LINUX.md#english) for the included `70-deepclock.rules` file, desktop autostart and sensor selection.
 
-## Температура
+## Temperature
 
-- **GPU в Windows.** Показания зависят от того, передаёт ли драйвер NVIDIA, AMD или Intel температуру через WDDM. **Автовыбор** предпочитает карту с наибольшим объёмом выделенной видеопамяти среди карт с показаниями. Кнопка **Выбор GPU** доступна при подключённой панели. Вручную можно выбрать карты с надёжным PCI-адресом. Остальные доступны только в автовыборе.
-- **CPU в Windows.** DeepClock рассчитан на AMD Ryzen семейств 17h, 19h и 1Ah, а также на процессоры Intel с датчиком CPU Package. Только для этого режима нужен официальный драйвер [PawnIO](https://pawnio.eu/) в стандартной папке Program Files. Если драйвера нет, кнопка **Где скачать?** предлагает открыть официальный сайт. Установите драйвер самостоятельно и нажмите **Переподключить**. Если для чтения нужен доступ администратора, нажмите **Доступ к CPU**. Windows запросит разрешение для отдельного процесса DeepClock. Он завершается при смене источника или выходе. При следующем запуске в режиме CPU запрос может повториться. [Пример с Ryzen](docs/cpu-ru.png)
-- **GPU и CPU в Linux.** Программа ищет датчики ядра в `hwmon`. Для NVIDIA она также может использовать NVML из драйвера. PawnIO не нужен.
+- **GPU on Windows.** Readings depend on the NVIDIA, AMD or Intel driver exposing temperature through WDDM. **Automatic** prefers the card with the most dedicated memory among those reporting a temperature. **Select GPU** is available when the panel is connected. Only cards with a reliable PCI address support manual selection. Other cards can still work in automatic mode.
+- **CPU on Windows.** DeepClock targets AMD Ryzen families 17h, 19h and 1Ah and Intel processors with package thermal monitoring. Only this mode requires the official [PawnIO driver](https://pawnio.eu/) in the default Program Files location. If it is missing, **Where to download?** offers to open the official site. Install it yourself and click **Reconnect**. If administrator permission is required, click **CPU access**. Windows prompts for a separate DeepClock process that exits when you switch sources or quit. The prompt may return on the next launch in CPU mode. [Ryzen example](docs/cpu-ru.png)
+- **GPU and CPU on Linux.** DeepClock looks for kernel sensors in `hwmon`. For NVIDIA it can also use NVML from the driver. No PawnIO driver is required.
 
-Если выбранная вручную видеокарта недоступна, DeepClock не подставляет температуру другой карты. Проверьте драйвер или верните автовыбор. При отсутствии показаний часы продолжают идти и передают 0 °C.
+If a manually selected GPU becomes unavailable, DeepClock never substitutes another card's temperature. Check the driver or switch back to automatic selection. When readings are missing the clock keeps running and sends 0 °C.
 
-### Можно ли скрыть термометр и логотип?
+### Can I hide the thermometer and logo?
 
-**Скрыть** останавливает опрос и передаёт 0 °C. Прошивка может оставить ноль и термометр на экране. Чтобы проверить свою панель, выберите работающий датчик и нажмите **Показать 0 °C на 10 секунд** в меню трея Windows или **Тест 0 °C** в окне Linux. Показания вернутся автоматически.
+**Hide** stops polling and sends 0 °C. The firmware may still show zero and the thermometer. To check your panel with a working sensor, select **Show 0 °C for 10 seconds** in the Windows tray menu or **Test 0 °C** in the Linux window. Readings return automatically.
 
-Возможность отдельно отключить цифры температуры, значок термометра или логотип DeepCool пока не подтверждена. В [обзоре Nexthardware](https://www.nexthardware.com/recensioni/deepcool-ak620-digital-pro-1715/5/) логотип оставался включённым даже при отключении дисплея через DeepCreative.
+No independent control of the temperature digits, thermometer or DeepCool logo has been confirmed. In a [Nexthardware review](https://www.nexthardware.com/recensioni/deepcool-ak620-digital-pro-1715/5/), the logo stayed lit even after the reviewer switched off the display in DeepCreative.
 
-**Цветовой индикатор зависит от переданной температуры.** В режиме GPU, при скрытой температуре или потере данных на него нельзя полагаться для контроля нагрева процессора.
+**The color indicator follows the temperature sent to the panel.** In GPU mode, with temperature hidden or when data is missing, you cannot rely on it for CPU overheating warnings.
 
-## Диагностика
+## Diagnostics
 
-| Проверка без записи на дисплей | Windows PowerShell | Linux |
+| Check without writing to the display | Windows PowerShell | Linux |
 |---|---|---|
-| USB и температура GPU | `.\DeepClockCLI.exe --check --json` | `./deepclock --check --json` |
-| Только USB | `.\DeepClockCLI.exe --check --sensor off` | `./deepclock --check --sensor off` |
-| Список видеокарт | `.\DeepClockCLI.exe --list-gpus` | `./deepclock --list-gpus` |
+| USB and GPU temperature | `.\DeepClockCLI.exe --check --json` | `./deepclock --check --json` |
+| USB alone | `.\DeepClockCLI.exe --check --sensor off` | `./deepclock --check --sensor off` |
+| List graphics cards | `.\DeepClockCLI.exe --list-gpus` | `./deepclock --list-gpus` |
 
-Для обновления панели из консоли сначала завершите программу в трее. Флаг `--once` отправляет одно обновление, `--headless` запускает часы до нажатия Ctrl+C. Другие параметры и коды возврата описаны в [справке CLI](docs/CLI.md).
+Exit the tray app before writing to the display from the console. Use `--once` to send a single update or `--headless` to run the clock until you press Ctrl+C. See the [CLI guide](docs/CLI.md#en) for flags and exit codes.
 
-- **Нет связи или цифры чередуются с показаниями системы.** Проверьте внутреннее USB-подключение и закройте конкурирующие утилиты. Нажмите **Переподключить**. После длительной паузы или ошибки USB DeepClock пытается открыть устройство заново. Интервал между попытками достигает восьми секунд.
-- **Нужен журнал.** Подробное логирование по умолчанию выключено. Включите **Подробный журнал** в меню трея Windows или в окне GTK 3 в Linux. В консоли добавьте `--log`. Папки журналов — `%LOCALAPPDATA%\DeepClock\Logs` и `$XDG_STATE_HOME/deepclock/logs` (обычно `~/.local/state/deepclock/logs`). В Windows есть команда **Открыть папку журналов**. [Что попадает в журнал](docs/LOGGING.md)
-- **Перенос или удаление.** Выключите автозапуск и выберите **Выход**. После переноса включите автозапуск заново. В Windows настройки хранятся в `HKCU\Software\DeepClock\AK620`, автозапуск использует значение `DeepClockAK620` в разделе Run текущего пользователя.
+- **Display disconnected or alternating between time and system readings.** Check the internal USB connection, close competing apps and click **Reconnect**. After a long pause or a USB error, DeepClock attempts to reopen the device with a delay of up to eight seconds between retries.
+- **Logs.** Detailed logging is off by default. Enable **Detailed logging** in the Windows tray menu or the Linux GTK 3 window. In the console, add `--log`. The folders are `%LOCALAPPDATA%\DeepClock\Logs` on Windows and `$XDG_STATE_HOME/deepclock/logs` (usually `~/.local/state/deepclock/logs`) on Linux. Windows also has an **Open log folder** menu item. [What gets logged](docs/LOGGING.md)
+- **Moving or uninstalling.** Disable autostart and select **Exit**. Re-enable autostart after moving the executable. Windows stores preferences under `HKCU\Software\DeepClock\AK620` and uses the `DeepClockAK620` value in the current user's Run key for startup.
 
-## Что проверено
+## Test coverage
 
-В Windows 11 с AK620 DIGITAL PRO, RTX 5080 и Ryzen 7 9800X3D проверяли запись по USB, чтение температуры, возврат показаний после теста нуля и реакцию программы на имитацию событий сна. Статус **Подключено** означает успешную запись по USB. Физический вид цифр и значков, реальный цикл сна и гибернации, Windows 10, процессоры Intel и другие видеокарты требуют проверки.
+Tests on Windows 11 with an AK620 DIGITAL PRO, RTX 5080 and Ryzen 7 9800X3D covered USB writes, temperature readings, recovery after the zero test and simulated power notifications. **Connected** indicates a successful USB write. Physical appearance of digits and icons, real sleep and hibernation cycles, Windows 10, Intel processors and other GPUs still need testing.
 
-Сборка и тесты Linux прошли в контейнере Debian 12 x86_64 без USB. Цель CI — Ubuntu 22.04. Работу с физической панелью под Linux пока не проверяли.
+The Linux build and tests passed in a Debian 12 x86_64 container without USB. CI targets Ubuntu 22.04. A physical panel has yet to be tested under Linux.
 
-Независимый проект Foxie117 · [Лицензия MIT](LICENSE) · [Лицензия модулей PawnIO](vendor/PawnIO/NOTICE.md)
+Independent project by Foxie117 · [MIT license](LICENSE) · [PawnIO module license](vendor/PawnIO/NOTICE.md)

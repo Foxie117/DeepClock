@@ -38,5 +38,5 @@ package: $(OUT)/deepclock
 	mkdir -p ../release
 	tar --owner=0 --group=0 --numeric-owner --mtime='2026-01-01 00:00Z' \
 	    -czf "$(ARCHIVE)" 70-deepclock.rules -C "$(abspath $(OUT))" deepclock \
-	    -C "$(abspath ..)" LICENSE README.md README.en.md CHANGELOG.md docs/LINUX.md docs/CLI.md docs/BUILD.md docs/LOGGING.md docs/settings-ru.png docs/cpu-ru.png vendor/PawnIO/NOTICE.md vendor/PawnIO/COPYING vendor/PawnIO/AMDFamily17.p vendor/PawnIO/IntelMSR.p
+	    -C "$(abspath ..)" LICENSE README.md README.ru.md CHANGELOG.md docs/LINUX.md docs/CLI.md docs/BUILD.md docs/LOGGING.md docs/settings-en.png docs/settings-ru.png docs/cpu-ru.png vendor/PawnIO/NOTICE.md vendor/PawnIO/COPYING vendor/PawnIO/AMDFamily17.p vendor/PawnIO/IntelMSR.p
 	sha256sum "$(ARCHIVE)"
