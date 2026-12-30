@@ -1,0 +1,70 @@
+name: Bug report
+description: Report a problem with DeepClock on Windows or Linux.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports are public. English and Russian are both welcome.
+        Remove usernames, computer names, personal paths, serial numbers and other private details.
+        Crop screenshots and paste only the relevant lines of a log.
+  - type: input
+    id: version
+    attributes:
+      label: DeepClock version
+      description: Run `DeepClockCLI.exe --version` on Windows or `./deepclock --version` on Linux. For a local build, include the commit if known.
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and version
+      description: Include the Windows build or the Linux distribution and kernel. For tray issues, include the desktop environment.
+    validations:
+      required: true
+  - type: input
+    id: cooler
+    attributes:
+      label: Cooler model and connection
+      description: Include the full model name and USB vendor and product IDs if known. Say if you have no panel connected.
+      placeholder: AK620 DIGITAL PRO, 3633:0012, internal USB header
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Settings and other software
+      description: Mention GUI or CLI, clock format, selected sensor and any other software controlling the display. For temperature issues, include CPU or GPU model, driver version and PawnIO status if relevant.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the command or settings you used, how often it happens and whether the PC resumed from sleep or hibernation.
+      placeholder: |
+        1. Start DeepClock.
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What actually happened?
+      description: Describe what you saw in the app and on the physical panel separately. If you connected remotely and could not see the panel, say so. Include any exact errors.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Optional diagnostics
+      description: |
+        These commands check panel access without writing to the display or reading a temperature.
+        On Windows, run `.\DeepClockCLI.exe --check --sensor off --json` in PowerShell.
+        On Linux, run `./deepclock --check --sensor off --json`.
+        Paste the output or a short, redacted log excerpt here.
+      render: text

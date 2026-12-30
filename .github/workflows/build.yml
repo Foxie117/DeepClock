@@ -1,0 +1,63 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build, run offline tests and package Windows binaries
+        run: ./package.ps1
+      - name: Compile the tray test without launching it
+        run: ./build.cmd tray-test
+      - name: Check CLI version output
+        run: |
+          $version = ./release/DeepClockCLI.exe --version --json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Write-Output $version
+          $result = $version | ConvertFrom-Json
+          if ($result.code -ne 0 -or !$result.version) { throw 'Invalid version response' }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: DeepClock-Windows
+          path: release/*.zip
+          if-no-files-found: error
+
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build, run offline tests and package Linux binaries
+        run: make -C linux -j 2 test package
+      - name: Check CLI version output
+        shell: bash
+        run: |
+          result=$(./build/linux/deepclock --version --json)
+          echo "$result"
+          jq -e '.code == 0 and (.version | type == "string" and length > 0)' <<< "$result"
+      - name: Check diagnostics without a USB display
+        shell: bash
+        run: |
+          status=0
+          result=$(./build/linux/deepclock --check --sensor off --json) || status=$?
+          echo "$result"
+          test "$status" -eq 3
+          jq -e '.code == 3 and .panel == false and .written == false and .sensor == "off"' <<< "$result"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: DeepClock-Linux
+          path: release/*.tar.gz
+          if-no-files-found: error

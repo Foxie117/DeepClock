@@ -1,0 +1,9 @@
+/build/
+/release/
+/DeepClock.exe
+/DeepClockCLI.exe
+*.pdb
+*.ilk
+*.obj
+*.res
+*.log

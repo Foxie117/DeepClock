@@ -1,0 +1,2 @@
+# AK620 DIGITAL PRO only. systemd-logind grants access to the active local seat.
+SUBSYSTEM=="hidraw", KERNEL=="hidraw*", ATTRS{idVendor}=="3633", ATTRS{idProduct}=="0012", TAG+="uaccess"
