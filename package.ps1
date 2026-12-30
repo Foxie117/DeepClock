@@ -10,12 +10,13 @@ try {
         'vendor/PawnIO/NOTICE.md','vendor/PawnIO/COPYING',
         'vendor/PawnIO/IntelMSR.bin','vendor/PawnIO/IntelMSR.p','vendor/PawnIO/AMDFamily17.bin','vendor/PawnIO/AMDFamily17.p',
         'src/clock.h','src/clock.ico','src/clock.rc','src/clock.manifest','src/version.h',
+        'src/conflicts.h','src/conflicts.cpp','src/conflict_ui.h','src/publisher.h','src/publisher.cpp',
         'src/cli.cpp','src/cli.h','src/cli_windows.cpp','src/cpu.cpp','src/cpu.h','src/device.cpp','src/device.h',
         'src/diagnostics.cpp','src/diagnostics.h','src/gpu_selection.h','src/helper.cpp','src/helper.h',
         'src/lang.h','src/main.cpp','src/preferences.h','src/ui.cpp','src/ui.h','src/worker.cpp','src/worker.h',
         'linux/70-deepclock.rules','linux/Makefile','linux/app.cpp','linux/app.h','linux/hardware.cpp',
         'linux/hardware.h','linux/main.cpp','linux/panel.cpp','linux/panel.h','linux/ui.cpp',
-        'tests/cli_test.cpp','tests/cpu_test.cpp','tests/gpu_test.cpp','tests/log_test.cpp','tests/worker_test.cpp',
+        'tests/cli_test.cpp','tests/cpu_test.cpp','tests/gpu_test.cpp','tests/log_test.cpp','tests/worker_test.cpp','tests/conflict_test.cpp',
         'tests/probe.cpp','tests/test.cpp','tests/tray.ps1','tests/tray_preferences.h','tests/linux_sensors.cpp'
     )
     $build = New-Item -ItemType Directory -Force -Path 'build'

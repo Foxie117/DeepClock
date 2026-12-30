@@ -24,7 +24,7 @@ if /I "%1"=="tray-test" (
     exit /b 2
 )
 set "CORE=src\worker.cpp src\device.cpp src\cpu.cpp src\diagnostics.cpp"
-cl %FLAGS% %EXTRA% /Fe:%OUTPUT% src\main.cpp src\helper.cpp src\ui.cpp %CORE% build\clock.res %LIBS% /link /SUBSYSTEM:WINDOWS /MANIFEST:EMBED /MANIFESTINPUT:src\clock.manifest /OPT:REF /OPT:ICF /Brepro || exit /b 1
+cl %FLAGS% %EXTRA% /Fe:%OUTPUT% src\main.cpp src\helper.cpp src\ui.cpp src\conflicts.cpp src\publisher.cpp %CORE% build\clock.res %LIBS% wintrust.lib crypt32.lib /link /SUBSYSTEM:WINDOWS /MANIFEST:EMBED /MANIFESTINPUT:src\clock.manifest /OPT:REF /OPT:ICF /Brepro || exit /b 1
 if /I "%1"=="tray-test" exit /b 0
 rc /nologo /d DEEPCLOCK_CLI /fo build\cli.res src\clock.rc || exit /b 1
 cl %FLAGS% /Fe:DeepClockCLI.exe src\cli.cpp src\cli_windows.cpp build\worker.obj build\device.obj build\cpu.obj build\diagnostics.obj build\cli.res %LIBS% /link /SUBSYSTEM:CONSOLE /OPT:REF /OPT:ICF /Brepro
@@ -43,6 +43,8 @@ cl %FLAGS% /Fe:build\cli_test.exe tests\cli_test.cpp src\cli.cpp || exit /b 1
 build\cli_test.exe || exit /b 1
 cl %FLAGS% /DDEEPCLOCK_LOG_TEST /Fe:build\log_test.exe tests\log_test.cpp src\diagnostics.cpp || exit /b 1
 build\log_test.exe || exit /b 1
+cl %FLAGS% /DDEEPCLOCK_CONFLICT_TEST /Fe:build\conflict_test.exe tests\conflict_test.cpp src\conflicts.cpp user32.lib advapi32.lib || exit /b 1
+build\conflict_test.exe || exit /b 1
 cl %FLAGS% /Fe:build\worker_test.exe tests\worker_test.cpp src\worker.cpp src\diagnostics.cpp %LIBS% || exit /b 1
 build\worker_test.exe
 exit /b %errorlevel%

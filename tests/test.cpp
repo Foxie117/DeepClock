@@ -61,6 +61,7 @@ static void testPrefs() {
           &root,&disposition) == ERROR_SUCCESS && disposition == REG_CREATED_NEW_KEY,"create private key");
     check(!prefs::startsWithWindows(root) && !prefs::requestCpu(root), "initial startup");
     check(!prefs::logsEnabled(root), "logging defaults to off");
+    check(!prefs::autoClose(root), "auto-close defaults to off");
     for (auto mode : {Sensor::Off, Sensor::Cpu, Sensor::Gpu}) for (bool twelve : {false,true}) {
         check(prefs::save({mode,twelve,0x10de123400000001},root),"save options");
         auto settings = prefs::load(root);
@@ -70,6 +71,7 @@ static void testPrefs() {
         check(prefs::setStartup(on,root) && prefs::startsWithWindows(root) == on, "startup preference");
         check(prefs::requestCpu(on,root) && prefs::requestCpu(root) == on, "cpu preference");
         check(prefs::saveLogging(on,root) && prefs::logsEnabled(root) == on, "logging preference");
+        check(prefs::saveAutoClose(on,root) && prefs::autoClose(root) == on, "auto-close preference");
     }
     check(RegDeleteTreeW(root,nullptr) == ERROR_SUCCESS,"clear private key");
     RegCloseKey(root);

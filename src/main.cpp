@@ -8,6 +8,7 @@
 #include "preferences.h"
 #endif
 #include "ui.h"
+#include "conflict_ui.h"
 #include <commctrl.h>
 #include <dbt.h>
 #include <dwmapi.h>
@@ -23,6 +24,7 @@ constexpr DWORD style = WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
 constexpr wchar_t title[] = L"DeepClock";
 constexpr int switchLanguage = 120, testTemperature = 121, about = 122;
 constexpr int toggleLogs = 123, showLogs = 124;
+constexpr int checkDeepCool = 125, closeDeepCool = 126;
 
 class App {
     HWND window = nullptr;
@@ -31,6 +33,7 @@ class App {
     View view;
     Worker worker;
     SensorHelper helper;
+    deepcool::ConflictWatch conflicts;
     bool installed = false;
     bool pendingCpu = false;
 #ifdef DEEPCLOCK_TRAY_TEST
@@ -65,6 +68,10 @@ class App {
         AppendMenuW(popup,view.status.error || view.settings.sensor == Sensor::Off ? MF_GRAYED : MF_STRING,
                     testTemperature,view.status.zeroTest ? tr(L"Завершить тест",L"End test") :
                     tr(L"Показать 0 °C на 10 секунд",L"Show 0 °C for 10 seconds"));
+        AppendMenuW(popup,MF_SEPARATOR,0,nullptr);
+        AppendMenuW(popup,MF_STRING,checkDeepCool,tr(L"Проверить конфликты DeepCool",L"Check for DeepCool conflicts"));
+        AppendMenuW(popup,conflicts.automatic() ? MF_CHECKED : MF_STRING,closeDeepCool,
+                    tr(L"Автозакрытие DeepCool",L"Auto-close DeepCool"));
         AppendMenuW(popup,MF_SEPARATOR,0,nullptr);
         AppendMenuW(popup,diagnostics::enabled() ? MF_CHECKED : MF_STRING,toggleLogs,
                     tr(L"Подробный журнал",L"Detailed logging"));
@@ -185,6 +192,7 @@ class App {
     void tick() {
         const auto old = view.status;
         view.status = worker.status();
+        conflicts.panel(view.status.error);
         if (old.error != view.status.error || (!old.celsius) != (!view.status.celsius) ||
             old.zeroTest != view.status.zeroTest) {
             if (installed) tray(NIM_MODIFY);
@@ -209,6 +217,24 @@ class App {
     }
 
     void command(int id) {
+        if (id == checkDeepCool) { conflicts.check(); return; }
+        if (id == closeDeepCool) {
+            const bool on = !conflicts.automatic();
+            if (on && MessageBoxW(window,tr(
+                L"Просить официальное приложение DeepCool закрыться, пока подключена панель?\n\n"
+                L"Проверка выполняется каждые 30 секунд. Сначала сохраните изменения. "
+                L"Выход из DeepCool может повлиять на другие устройства и профили вентиляторов. "
+                L"Службы не останавливаются. Если программа остаётся в трее, выйдите из неё вручную.",
+                L"Ask the official DeepCool app to close while the display is connected?\n\n"
+                L"Checks run every 30 seconds. Save changes first. Exiting DeepCool can affect "
+                L"other devices and fan profiles. Services keep running. If the app stays in the tray, exit it manually."),
+                title,MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) != IDYES) return;
+            const bool saved = prefs::saveAutoClose(on);
+            conflicts.setAutomatic(on && saved);
+            if (!saved) MessageBoxW(window,tr(L"Не удалось сохранить настройку. Автозакрытие выключено до перезапуска.",
+                L"Could not save this setting. Automatic closing is disabled for this session."),title,MB_ICONWARNING);
+            return;
+        }
         if (id == toggleLogs) {
             const bool on = !diagnostics::enabled();
             if (!diagnostics::enable(on) || !prefs::saveLogging(on))
@@ -252,7 +278,7 @@ class App {
         if (id == ShowSettings) { show(); return; }
         if (id == Quit) { DestroyWindow(window); return; }
         if (id == ToTray || id == IDCANCEL) { hide(); return; }
-        if (id == RetryUsb) { worker.update(view.settings,Change::Reopen); return; }
+        if (id == RetryUsb) { conflicts.resume(); worker.update(view.settings,Change::Reopen); return; }
         if (id == CpuGuide) {
             if (!view.needsGuide() || view.status.sensor != Sensor::Cpu) return;
             activateCpu(true);
@@ -373,6 +399,7 @@ class App {
                 if (l == WM_RBUTTONUP) menu();
                 return 0;
             case WM_TIMER:
+                if (conflicts.timer(w)) worker.update(view.settings,Change::Reopen);
                 if (w == retryTray) tray(NIM_ADD);
                 if (w == previewTimer && view.status.error) {
                     SYSTEMTIME now{};
@@ -386,7 +413,10 @@ class App {
                 diagnostics::write("power","event=%llu",static_cast<unsigned long long>(w));
                 if (w == PBT_APMSUSPEND) worker.update(view.settings,Change::Suspend);
                 if (w == PBT_APMRESUMEAUTOMATIC || w == PBT_APMRESUMESUSPEND ||
-                    w == PBT_APMRESUMECRITICAL) worker.update(view.settings,Change::Reopen);
+                    w == PBT_APMRESUMECRITICAL) {
+                    conflicts.resume();
+                    worker.update(view.settings,Change::Reopen);
+                }
                 return TRUE;
             case WM_DEVICECHANGE:
                 diagnostics::write("device","event=%llu",static_cast<unsigned long long>(w));
@@ -405,6 +435,7 @@ class App {
                 if (!w) break;
                 [[fallthrough]];
             case WM_DESTROY:
+                conflicts.stop();
                 helper.stop(window);
                 tray(NIM_DELETE);
                 worker.stop();
@@ -451,6 +482,7 @@ public:
         view.dpi = GetDpiForWindow(window);
         view.createButtons(window);
         resize();
+        conflicts.start(window,prefs::autoClose());
         worker.start(window,view.settings);
         tray(NIM_ADD);
         if (!startup || !installed) show();

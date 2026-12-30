@@ -9,6 +9,17 @@ inline constexpr wchar_t optionsKey[] = L"Software\\DeepClock\\AK620";
 inline constexpr wchar_t startupKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 inline constexpr wchar_t startupName[] = L"DeepClockAK620";
 
+inline bool autoClose(HKEY root = HKEY_CURRENT_USER) {
+    DWORD choice{}, size = sizeof(choice);
+    return RegGetValueW(root,optionsKey,L"CloseDeepCool",RRF_RT_REG_DWORD,nullptr,&choice,&size)
+        == ERROR_SUCCESS && choice == 1;
+}
+
+inline bool saveAutoClose(bool on, HKEY root = HKEY_CURRENT_USER) {
+    const DWORD value = on;
+    return RegSetKeyValueW(root,optionsKey,L"CloseDeepCool",REG_DWORD,&value,sizeof(value)) == ERROR_SUCCESS;
+}
+
 inline bool logsEnabled(HKEY root = HKEY_CURRENT_USER) {
     DWORD choice{}, size = sizeof(choice);
     return RegGetValueW(root,optionsKey,L"VerboseLog",RRF_RT_REG_DWORD,nullptr,&choice,&size)

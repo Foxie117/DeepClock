@@ -1,6 +1,6 @@
 # DeepClock for DeepCool AK620 DIGITAL PRO
 
-**[Download for Windows x64](https://github.com/Foxie117/DeepClock/releases/download/v1.0.0-beta.1/DeepClock-1.0.0-beta.1-win-x64.zip)** · [Release v1.0.0-beta.1](https://github.com/Foxie117/DeepClock/releases/tag/v1.0.0-beta.1) · [Русский](README.ru.md)
+**[Download for Windows x64](https://github.com/Foxie117/DeepClock/releases/download/v1.0.0-beta.2/DeepClock-1.0.0-beta.2-win-x64.zip)** · [Release v1.0.0-beta.2](https://github.com/Foxie117/DeepClock/releases/tag/v1.0.0-beta.2) · [Русский](README.ru.md)
 
 DeepClock turns the three lower readouts on your cooler into a clock that updates every second. The upper display can show GPU or CPU temperature. **Check your model** before starting. DeepClock supports the **AK620 DIGITAL PRO** with USB ID `3633:0012`. The standard AK620 DIGITAL uses a different screen and protocol.
 
@@ -18,11 +18,11 @@ Read the two digits in **FREQ** together. For 47 seconds DeepClock sends 4700 MH
 
 ## Download and run
 
-The [first public beta](CHANGELOG.md) includes a Windows download. Sources for both platforms are available in this repository and the **Source code** archives.
+The [current beta](CHANGELOG.md) includes a Windows download. Sources for both platforms are available in this repository and the **Source code** archives.
 
 | Platform | Download | Run |
 |---|---|---|
-| Windows 10 version 1803 or later and Windows 11, x64 | [Portable ZIP](https://github.com/Foxie117/DeepClock/releases/download/v1.0.0-beta.1/DeepClock-1.0.0-beta.1-win-x64.zip) · [SHA-256](https://github.com/Foxie117/DeepClock/releases/download/v1.0.0-beta.1/SHA256SUMS.txt) | `DeepClock.exe` for the desktop and tray, `DeepClockCLI.exe` for the console |
+| Windows 10 version 1803 or later and Windows 11, x64 | [Portable ZIP](https://github.com/Foxie117/DeepClock/releases/download/v1.0.0-beta.2/DeepClock-1.0.0-beta.2-win-x64.zip) · [SHA-256](https://github.com/Foxie117/DeepClock/releases/download/v1.0.0-beta.2/SHA256SUMS.txt) | `DeepClock.exe` for the desktop and tray, `DeepClockCLI.exe` for the console |
 | Linux x86_64, experimental | [Build from source](docs/LINUX.md#english) | `./deepclock` for the desktop, `./deepclock --headless` for the console |
 
 Close DeepCreative, DeepCool Hub and other apps that update the same display. DeepClock leaves fan speeds and side lighting alone. You can keep using your motherboard software for the [separate ARGB strips](https://global.deepcool.com/products/Cooling/cpuaircoolers/AK620-Digital-Pro-Cooler-With-Multi-line-Display-1700-AM5/2024/18681.shtml).
@@ -32,6 +32,14 @@ Close DeepCreative, DeepCool Hub and other apps that update the same display. De
 1. Extract the portable archive to a permanent folder and run **DeepClock.exe**. The clock needs no installer, .NET runtime, Core Temp or AIDA64. The executables are unsigned.
 2. Select **24-hour** or **12-hour** time and a temperature source. Changes are saved immediately. Enable **Start with Windows** to launch the clock at sign-in.
 3. Close the window to keep the clock running in the tray. Left-click the icon for settings. Right-click for language selection, reconnect and **Exit**.
+
+### Avoiding display conflicts on Windows
+
+If the clock alternates with system readings, right-click the DeepClock tray icon and select **Check for DeepCool conflicts**. This read-only check looks for the vendor app, which may be controlling another device. Detection alone cannot tell which device it is updating.
+
+**Auto-close DeepCool** is off by default. Save your changes in the vendor app before enabling it. Exiting that app can affect its other devices or fan profiles. While the panel is present, DeepClock checks at startup, after resume and every 30 seconds. It only requests a normal close for a recognized main window of `DeepCool.exe` or `DeepCreative.exe` in your Windows session, after checking the user account and DeepCool publisher signature.
+
+The request is sent once per process during a DeepClock session. If the vendor app minimizes to its tray instead, choose **Exit** there and reconnect the display. DeepClock never force-quits processes, stops services or changes another app's startup settings. The CLI does not close other apps.
 
 ### Linux
 

@@ -6,6 +6,8 @@
 namespace prefs {
 inline bool startup = false;
 inline bool en = true;
+inline bool autoClose() { return false; }
+inline bool saveAutoClose(bool) { return false; }
 inline bool logsEnabled() { return false; }
 inline bool saveLogging(bool) { return true; }
 inline Settings load() { return {}; }

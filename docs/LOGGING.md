@@ -38,6 +38,7 @@ Get-Content -LiteralPath "$env:LOCALAPPDATA\DeepClock\Logs\deepclock.log" -Tail 
 | usb.tx | Все 64 байта исходящего отчёта в hex. Проверяйте результат записи в следующем событии USB или CLI. В режиме проверки отправки нет. |
 | usb.open, usb.write, usb | Результат доступа к панели. Ноль в поле win32 или errno означает успех. Здесь же можно увидеть задержку, повторную попытку и признак теста нуля. |
 | power, device, reconnect | Системные уведомления Windows и повторное открытие устройства. В Linux видна длительность паузы между обновлениями. |
+| conflict | Проверка приложений в Windows. `detected` означает возможный конфликт, `unverified` — проверка не пройдена. После `close_requested` проверьте следующую запись. При `still_running` выйдите из фирменного приложения вручную. |
 | resources | Примерно раз в минуту при непрерывной работе. cpu_ms — суммарное время процессора с запуска процесса. Сравнивайте прирост за равные интервалы. Память указана в КиБ. В Windows также видны частная память и число открытых дескрипторов. |
 
 Приложение не записывает в журнал имя пользователя, полные пути, серийные номера, содержимое других USB-устройств или произвольные аргументы командной строки. На время длительной обычной работы журнал лучше выключить, чтобы избежать ежесекундной записи на диск.
@@ -49,5 +50,7 @@ Logging is off by default. Windows users can right-click the tray icon, select *
 Use **%LOCALAPPDATA%\DeepClock\Logs** on Windows. Linux uses **$XDG_STATE_HOME/deepclock/logs** or **~/.local/state/deepclock/logs**. Review **deepclock.log** and its two backups **deepclock.1.log** and **deepclock.2.log**. Each file holds up to 2 MiB. A write failure stops logging. Turn logging off after reproducing the issue to avoid ongoing disk writes. You can then remove these three files.
 
 Each line has a UTC timestamp and process ID. The panel uses local time. Sensor modes 0, 1 and 2 mean GPU, CPU and off. The **usb.tx** record shows the complete outgoing 64-byte report. Confirm success using the USB or CLI result. **win32=0** or **errno=0** indicates success. **reconnect** records reopening after a delay or a manual request. Continuous mode records **resources** about once a minute, including cumulative CPU milliseconds, memory in KiB and Windows handle count.
+
+On Windows, **conflict** records a possible conflict as `detected` or a failed identity check as `unverified`. A `close_requested` entry confirms that the request was sent. If the next check says `still_running`, exit the vendor app manually.
 
 Logs stay local. DeepClock omits account names, full paths, device serial numbers, unrelated USB traffic and raw command lines. Review log excerpts before sharing them because timestamps and temperatures can reveal usage patterns.

@@ -18,6 +18,8 @@ Run `package.ps1` on its own for a clean build. It stages an explicit list of fi
 
 The default suite checks both time formats for every second in a day, a known HID frame, validation and retry timing, rendering in two languages at several display scales, GDI resource counts and synthetic AMD and Intel readings. It also checks the worker with simulated USB failures, GPU selection, command parsing and log rotation. It needs no physical cooler.
 
+The Windows conflict test runs a temporary second copy of the test executable with a hidden window. The test build restricts scanning to that child PID and substitutes a test publisher check. It verifies detection with automatic closing off, rejection of an unverified image, a single close request and recovery after exit. The shipping tray application uses [WinVerifyTrust](https://learn.microsoft.com/en-us/windows/win32/api/wintrust/nf-wintrust-winverifytrust) with cached trust data and inspects the publisher of the signed executable. No online revocation check is performed.
+
 | Optional test | What it does |
 |---|---|
 | `.\build\test.exe --preferences` | Tests preferences in a unique temporary HKCU subtree and removes it. Does not touch actual startup entries. |

@@ -1,8 +1,16 @@
-# DeepClock 1.0.0-beta.1
+# DeepClock releases
 
 [English](README.md) · [Русский](README.ru.md) · [CLI](docs/CLI.md) · [Linux](docs/LINUX.md) · [Logs](docs/LOGGING.md)
 
-## First beta
+## 1.0.0-beta.2
+
+The Windows tray now checks for possible display conflicts. **Check for DeepCool conflicts** is read-only. **Auto-close DeepCool** is optional and asks a verified vendor application to close normally. The app can remain in the tray. Detection was tested with an isolated window and publisher verification with a signed DeepCool 1.2.4 executable. The actual vendor application's response to closing remains unverified.
+
+В трее Windows добавлена команда **Проверить конфликты DeepCool**. Опция **Автозакрытие DeepCool** выключена по умолчанию и отправляет проверенному приложению запрос на штатное закрытие. Программа может остаться в трее. Обработку запроса проверили на тестовом окне, цифровую подпись — на файле DeepCool 1.2.4. Реакцию запущенного фирменного приложения ещё предстоит проверить.
+
+## 1.0.0-beta.1
+
+### First beta
 
 For DeepCool AK620 DIGITAL PRO, USB ID `3633:0012`. USAGE, POWER and FREQ display hours, minutes and seconds. The upper reading can use a GPU or CPU sensor. A missing or disabled sensor sends 0 °C while the clock keeps running. The firmware may still display zero, a thermometer and the logo.
 
@@ -13,7 +21,7 @@ For DeepCool AK620 DIGITAL PRO, USB ID `3633:0012`. USAGE, POWER and FREQ displa
 
 **Limitations**. Windows builds are unsigned. Successful USB writes on Windows 11 have been verified. The physical digits and icons, Windows 10, Intel CPUs, additional GPUs, actual sleep and hibernation, and physical Linux USB operation still need testing. Other DeepCool models are outside this beta's scope.
 
-## Первая бета
+### Первая бета
 
 Для DeepCool AK620 DIGITAL PRO с USB ID `3633:0012`. Внизу отображаются часы, минуты и секунды, сверху — температура GPU либо CPU. Часы продолжают работать, если датчик недоступен. При отключении датчика программа передаёт 0 °C. Прошивка может оставить на экране ноль, термометр и логотип.
 
